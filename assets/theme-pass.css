@@ -1,0 +1,56 @@
+/* Pass Area Spotlight theme: cherry orchards and the stagecoach road.
+   Loaded after style.css on every page (data/site.js "theme"; build-brand adds the link).
+   Palette: blossom paper, walnut ink, Bing-cherry red, orchard leaf, saddle leather,
+   Concord-coach wheel gold, San Gorgonio snowcap blue. Display type: Alfa Slab One
+   (Clarendon-style wood type, like coach lettering and 1880s posters). */
+
+:root {
+  --sand: #f7ece8;
+  --paper: #fff8f5;
+  --ink: #2b1a17;
+  --ink-2: #6a4e45;
+  --line: #e8d3cb;
+  --sun: #8e1630;
+  --sun-deep: #6e0f24;
+  --sund: #5a0c1d;
+  --gold: #d9a441;
+  --rose: #c62839;
+  --dusk: #7a4b2a;
+  --palm: #2f5a34;
+  --palm-soft: #e2ebdd;
+  --pool: #b9cdda;
+  --display: "Alfa Slab One", Rockwell, "Roboto Slab", Georgia, serif;
+  --mono: var(--body);
+}
+body { background: var(--sand); font-synthesis: none; }
+
+/* Alfa Slab One has one weight and no italic: keep display text upright and at its own weight. */
+h1, h2, h3, .brand span, .h-marq span { font-weight: 400; letter-spacing: 0; }
+h1 em, h2 em, h3 em { font-style: normal; }
+.h-mono, .eyebrow { letter-spacing: .01em; text-transform: none; font-weight: 600; }
+
+.site-header { background: rgba(247, 236, 232, .93); }
+.site-footer { background: #4a0e1c; color: #f3dcd6; border-top: 2px solid var(--ink); }
+.site-footer a { color: #fff8f5; }
+.site-footer .brand-by, .site-footer .footer-base { color: #e0b8ae; }
+
+/* Home hero */
+.h-hero h1 { font-size: clamp(46px, 7.2vw, 104px); line-height: .95; white-space: normal; }
+.h-hero .lede { max-width: 34ch; }
+
+/* The town strip: a cherry between each town. */
+.h-marq span::after {
+  content: ""; display: inline-block; width: .42em; height: .42em; margin: 0 .2em .12em .7em;
+  border-radius: 50%; background: var(--rose); box-shadow: .3em .05em 0 var(--sun); vertical-align: middle;
+}
+
+/* Hero art: the coach's wheels turn, the cherries swing a little, blossoms drift. */
+@keyframes pWheel { to { transform: rotate(-360deg); } }
+@keyframes pBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes pSwing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.h-art .wheel { transform-box: fill-box; transform-origin: 50% 50%; animation: pWheel 2.4s linear infinite; }
+.h-art .coach { animation: pBob .6s ease-in-out infinite; }
+.h-art .cherries { transform-box: fill-box; transform-origin: 50% 0; animation: pSwing 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .h-art .wheel, .h-art .coach, .h-art .cherries { animation: none !important; }
+}
