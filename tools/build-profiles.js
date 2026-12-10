@@ -135,7 +135,7 @@ ${showHours ? `<div class="pf-card"><h2>${I.clock} Hours</h2><p class="pf-hours"
 ${facts.length ? `<div class="pf-card"><h2>Good to know</h2><dl class="facts">${facts.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></div>` : ""}
 ${social.length ? `<div class="pf-card"><h2>Follow</h2><ul class="pf-social">${social.map(k => `<li><a href="${esc(b.social[k])}" target="_blank" rel="noopener">${SOCIAL[k]}</a></li>`).join("")}</ul></div>` : ""}
 ${owner && !prem ? (INFO.premium === false // a site without Premium (data/site.js) offers the free claim instead
-  ? `<div class="pf-card pf-upsell"><h2>Is this your business?</h2><p>Claim your free listing to fix your details, add a description and see how many people view and call you.</p><a class="btn" href="claim?b=${esc(slug)}">Claim it free</a></div>`
+  ? `<div class="pf-card pf-upsell"><h2>Is this your business?</h2><p>Claim your free listing to fix your details, add a description and get the &ldquo;Verified by owner&rdquo; badge.</p><a class="btn" href="claim?b=${esc(slug)}">Claim it free</a></div>`
   : `<div class="pf-card pf-upsell"><h2>Is this your business?</h2><p>Add your hours, photos, a special offer and live Google reviews with a Premium listing, and see how many people view and call you each month.</p><a class="btn" href="advertise#plans">See Premium</a></div>`) : ""}
 <div class="pf-card pf-owner">
 ${owner ? (b.claimed ? '<p><span class="claimed-badge">&#10003; Verified by owner</span></p>' : `<p><a href="claim.html?b=${slug}">Claim this listing &rarr;</a><br><span>Free. Keep your details up to date yourself.</span></p>`) : ""}
@@ -146,7 +146,7 @@ ${owner ? (b.claimed ? '<p><span class="claimed-badge">&#10003; Verified by owne
 ${related.length ? `<section class="pf-related"><div class="wrap"><h2 class="month-head"><span class="stripe-mini"></span>More ${esc(/^(Italian|Mexican|Asian|Latin|Mediterranean|American|Vegan)\b/.test(kind) ? kind : kind.charAt(0).toLowerCase() + kind.slice(1))} nearby</h2><div class="grid">${related.map(x => `<a class="card pf-rel" href="business/${slugOf(x)}/"><span class="meta">${esc(x.service || x.category)} &middot; ${esc(x.city)}</span><b>${esc(x.name)}</b><span>${esc(x.blurb)}</span></a>`).join("")}</div></div></section>` : ""}
 </div>
 <div class="wrap"><div class="biz-band">${INFO.premium === false // a site without Premium (data/site.js): free listing + the postcard, no plans pitch
-  ? '<p><strong>Own a local business?</strong><br>List it free, or claim yours to keep your details right and see your views and calls.</p><a class="btn" href="submit">List my business free</a>'
+  ? '<p><strong>Own a local business?</strong><br>List it free, or claim yours to keep your details right and get the Verified by owner badge.</p><a class="btn" href="submit">List my business free</a>'
   : '<p><strong>Own a local business?</strong><br>List it free, or go Premium for photos, hours, offers and monthly stats.</p><a class="btn" href="advertise#plans">See listing plans</a>'}</div></div>
 </main>
 ${footer}
