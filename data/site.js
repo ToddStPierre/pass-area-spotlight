@@ -31,7 +31,7 @@
     utm: "passareaspotlight",            // utm_source on links out to businesses
     tracker: "https://cvs-tracker.toddstpierre.workers.dev",
     reservations: "https://local-spotlight-reservations.toddstpierre.workers.dev",
-    gaId: "",                                   // none yet: Todd adds a GA4 web stream for this site
+    gaId: "G-NNEBQJD0GM",                        // GA4 property "Pass Area Spotlight" (added 2026-12-09)
     firebaseProject: "coachellavalleyspotlight",  // one login for every area (Firebase project is shared)
     social: {},                                 // none yet
     // The company every area belongs to ("Coachella Valley Spotlight by More Views Pro").

@@ -29,7 +29,7 @@
   }
   var ok = /^[a-z0-9-]{2,60}$/.test(b);
   if (!/^[a-z0-9-]{2,40}:\d{4}-\d{2}-\d{2}$/.test(m)) m = (ok && Object.prototype.hasOwnProperty.call(PRINTED, b)) ? PRINTED[b] : "";
-  var off = true;
+  var off = false;
   try { off = localStorage.getItem("cvs_notrack") === "1"; } catch (e) {}
   if (navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent)) off = true;
   // Only phones and tablets count as scans (2026-12-03): email link scanners open these links on Windows/Linux computers.

@@ -4,7 +4,7 @@
 <!-- Google tag (gtag.js). Not loaded for Todd's own browsers (open any page with ?notrack=1 once; ?notrack=0 undoes it) or automated test browsers. -->
 <script>
 (function () {
-  var off = true;
+  var off = false;
   try {
     if (/[?&]notrack=1\b/.test(location.search)) localStorage.setItem("cvs_notrack", "1");
     if (/[?&]notrack=0\b/.test(location.search)) localStorage.removeItem("cvs_notrack");
@@ -16,8 +16,8 @@
   window.gtag = function () { dataLayer.push(arguments); };
   if (off) return;
   gtag('js', new Date());
-  gtag('config', '');
-  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=";
+  gtag('config', 'G-NNEBQJD0GM');
+  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-NNEBQJD0GM";
   document.head.appendChild(s);
 })();
 </script>
