@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listing Stats | Pass Area Spotlight</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Listing stats for businesses in the Pass Area Spotlight directory.">
+<meta property="og:title" content="Your Spotlight Report | Pass Area Spotlight">
+<meta property="og:description" content="How neighbors find your business on Pass Area Spotlight.">
+<meta property="og:image" content="https://passareaspotlight.com/assets/img/share-card.png">
+<meta property="og:url" content="https://passareaspotlight.com/stats">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pass Area Spotlight">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..900,100;1,9..144,400..900,100&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=f071d7ed">
+<link rel="stylesheet" href="assets/admin-shell.css?v=20261208bills">
+</head>
+<body data-no-popup>
+<header class="site-header"><a class="skip-link" href="#main">Skip to main content</a><div class="stripe"></div><nav class="nav wrap" aria-label="Main">
+<a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="sunc"><circle cx="20" cy="22" r="13"/></clipPath></defs>
+<g clip-path="url(#sunc)"><rect x="0" y="9" width="40" height="5" fill="#f0a33a"/><rect x="0" y="15" width="40" height="4" fill="#d9552b"/><rect x="0" y="20" width="40" height="3" fill="#c9667a"/><rect x="0" y="24" width="40" height="2" fill="#5b4a7a"/></g>
+<path d="M2 36 L13 24 L19 30 L26 21 L38 36 Z" fill="#221c18"/></svg><span>Pass Area<small>Spotlight</small><em class="brand-by">by More Views Pro</em></span></a>
+
+<button class="menu-toggle" aria-expanded="false">Menu</button>
+<ul class="nav-links"><li><a href="events">Events</a></li><li class="has-sub"><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="towns-menu">Towns<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="sub-menu one-col" id="towns-menu"><li><a href="directory?city=Beaumont">Beaumont</a></li><li><a href="directory?city=Banning">Banning</a></li><li><a href="directory?city=Cherry%20Valley">Cherry Valley</a></li><li><a href="directory?city=Calimesa">Calimesa</a></li></ul></li><li><a href="deals">Deals</a></li><li><a href="directory">Directory</a></li></ul>
+<a class="btn btn-nav" href="advertise">Advertise</a>
+</nav></header>
+<main id="main" tabindex="-1">
+<section class="page-hero"><div class="wrap">
+<span class="eyebrow"><span class="stripe-mini"></span><span id="st-eyebrow">Listing stats</span></span>
+<h1 id="st-title">Your listing numbers</h1>
+<p id="st-sub">How many neighbors saw your listing, opened your profile, called you and visited your website from Pass Area Spotlight.</p>
+<div id="st-out"><div class="empty">Loading your numbers...</div></div>
+<p class="risk" style="margin-top:24px">Counts come from this site only. Bots and people who block tracking are not counted, so real numbers run a little higher. Times are Pacific.</p>
+</div></section>
+<script>
+(function () {
+  var API = "https://cvs-tracker.toddstpierre.workers.dev";
+  var LABELS = [["impression", "Listing seen", "Times your listing card showed up on someone's screen while they browsed the directory, search results, a town page or the home page. Visits straight to your profile page are not counted here."], ["profile", "Profile views", "Visits to your profile page, whether people came from our site, Google or a link someone shared."], ["call", "Calls tapped", "Taps on your Call button or phone number on our site."], ["website", "Website visits", "Clicks from our site through to your website."], ["scan", "QR scans", "Times someone scanned the QR code on your postcard ad. Each scan opens your page on our site, and your deal if you have one."], ["claim", "Deals claimed", "Times someone opened your deal to claim it: from your page, the deals page or a postcard scan. Each one shows a code they can show you to redeem."], ["emailed", "Ad emailed", "Times someone asked for your ad or deal by email, after scanning your postcard or opening your deal. We emailed it to them so they have it when they need you."], ["lead", "New leads", "People who asked for your ad or deal by email and said it's OK for you to contact them. You get an email the moment it happens, and they're listed on your dashboard."], ["share", "Sent to a neighbor", "Times someone tapped Send to a neighbor to pass your ad or deal along to someone else."]];
+  function tip(l) { return l[1] + ' <span class="stat-tip" tabindex="0" role="button" aria-label="What does ' + l[1] + ' mean?" data-tip="' + l[2].replace(/"/g, "&quot;") + '">?</span>'; }
+  var out = document.getElementById("st-out"), q = new URLSearchParams(location.search);
+  var adminKey = q.get("admin") || (function () { try { return sessionStorage.getItem("cvs_admin"); } catch (e) { return null; } })();
+  // A business's private link (?b=&key=) always shows that business, even in a tab signed in as admin.
+  var isReportLink = !!(q.get("b") && q.get("key") && !q.get("admin"));
+  window.CVS_IS_REPORT = isReportLink; // the admin-*.js panels check this and stay out of the report
+  // More Views Pro HQ (2026-12-09): stats.html?to=hq hands this tab's admin key to moreviews.pro/hq/ in the #fragment
+  // (never sent to a server). With no key yet, the sign-in path below runs first, then the reload lands here again.
+  var HQ_URL = "https://moreviews.pro/hq/";
+  if (!window.HQ_PAGE && q.get("to") === "hq" && adminKey && !isReportLink) {
+    var hqSite = /^[a-z]{2,10}$/.test(q.get("site") || "") ? q.get("site") : "";
+    out.innerHTML = '<div class="empty">Opening More Views Pro HQ&hellip;</div>';
+    // Only hand over a key the tracker accepts; an old one is dropped and you sign in again (no loop between sites).
+    fetch(API + "/admin/backups?key=" + encodeURIComponent(adminKey)).then(function (r) {
+      if (r.ok) return location.replace(HQ_URL + "#k=" + encodeURIComponent(adminKey) + (hqSite ? "&site=" + hqSite : ""));
+      try { sessionStorage.removeItem("cvs_admin"); } catch (e) {}
+      q.delete("admin"); location.replace(location.pathname + "?" + q);
+    }).catch(function () { out.innerHTML = '<div class="empty">Could not reach HQ. Try again in a minute.</div>'; });
+    return;
+  }
+  var dir = (window.CVS && window.CVS.directory) || [];
+  function slugOf(b) { return b.slug || String(b.name).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function nameOf(s) { var b = dir.filter(function (x) { return !x.sample && slugOf(x) === s; })[0]; return b ? b.name : s; }
+  function monthName(ym) { var p = ym.split("-"); return new Date(+p[0], +p[1] - 1, 1).toLocaleString("en-US", { month: "long", year: "numeric" }); }
+  function tiles(set) { return '<div class="stats" style="margin-bottom:16px">' + LABELS.map(function (l) { return '<div class="stat"><b>' + (set[l[0]] || 0).toLocaleString() + '</b><span>' + tip(l) + '</span></div>'; }).join("") + '</div>'; }
+  function fail(msg) { out.innerHTML = '<div class="empty">' + msg + '</div>'; }
+
+  if (adminKey && !isReportLink) {
+    document.getElementById("st-title").textContent = "Admin"; document.title = "Admin | Pass Area Spotlight";
+    document.getElementById("st-eyebrow").textContent = "Site admin";
+    document.getElementById("st-sub").textContent = "Cards, who to pitch, monthly reports, the inbox, every listing and the owners, in one place.";
+    if (!window.HQ_PAGE) { // the old address: point to the new HQ
+      var moved = document.createElement("p"); moved.className = "hq-moved";
+      moved.innerHTML = 'HQ has moved to <b>More Views Pro HQ</b>. <a href="stats.html?to=hq">Open it at moreviews.pro/hq &rarr;</a> (you stay signed in)';
+      document.getElementById("st-sub").after(moved);
+    }
+    // Wait for data/directory.js (it loads after this script) so every listing is asked for, even ones with no traffic yet.
+    new Promise(function (res) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", res); else res(); }).then(function () {
+      dir = (window.CVS && window.CVS.directory) || dir;
+      var slugs = dir.filter(function (x) { return !x.sample; }).map(slugOf).join(",");
+      return fetch(API + "/stats/all?key=" + encodeURIComponent(adminKey) + "&slugs=" + slugs);
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.error) {
+        // Old admin key (it was changed, or an old ?admin= bookmark): forget it and reload once into the sign-in path,
+        // which asks the tracker for the current key. The retry flag stops a reload loop.
+        var retried = false; try { retried = sessionStorage.getItem("cvs_admin_retry") === "1"; sessionStorage.removeItem("cvs_admin"); } catch (e) {}
+        if (!retried) { try { sessionStorage.setItem("cvs_admin_retry", "1"); } catch (e) {} q.delete("admin"); location.replace(location.pathname + (q.toString() ? "?" + q : "") + location.hash); return; }
+        return fail('That admin link is not valid. Site admin? Close this tab and <a href="' + location.pathname + '">open HQ again</a> to sign in.');
+      }
+      try { sessionStorage.removeItem("cvs_admin_retry"); } catch (e) {}
+      var base = location.href.split("?")[0], info = {};
+      dir.forEach(function (x) { if (!x.sample) info[slugOf(x)] = x; });
+      var all = d.businesses.map(function (b) { var x = info[b.slug] || {}; b.name = nameOf(b.slug); b.city = x.city || ""; b.premium = !!(x.premium || x.featured); b.postcard = !!x.postcard; b.claimed = !!x.claimed; b.pub = !!x.public; return b; });
+      var cities = all.map(function (b) { return b.city; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; }).sort();
+      var PERIODS = [["thisMonth", "This month"], ["lastMonth", "Last month"], ["last30", "Last 30 days"], ["allTime", "All time"]];
+      var st = { period: "thisMonth", sort: "profile", q: "", city: "", filter: "active", shown: 25 };
+      out.innerHTML = '<div class="adm-tiles" id="adm-tiles"></div>' +
+        '<div class="filters adm-controls">' +
+        '<label class="sr-only" for="adm-q">Search</label><input id="adm-q" type="search" placeholder="Search businesses">' +
+        '<label class="sr-only" for="adm-city">City</label><select id="adm-city"><option value="">All cities</option>' + cities.map(function (c) { return "<option>" + c + "</option>"; }).join("") + '</select>' +
+        '<label class="sr-only" for="adm-period">Period</label><select id="adm-period">' + PERIODS.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + "</option>"; }).join("") + '</select>' +
+        '<label class="sr-only" for="adm-sort">Sort</label><select id="adm-sort"><option value="profile">Most profile views</option><option value="impression">Most times seen</option><option value="call">Most calls</option><option value="website">Most website visits</option><option value="scan">Most QR scans</option><option value="claim">Most deals claimed</option><option value="name">Name A to Z</option></select>' +
+        '</div><div class="chips adm-chips" id="adm-chips"></div><p class="golf-count" id="adm-count"></p><div class="table-scroll"><table class="stats-table"><thead id="adm-head"></thead><tbody id="adm-body"></tbody></table></div><p id="adm-more-wrap" style="margin-top:16px"></p>';
+      var FILTERS = [["all", "All"], ["active", "Has activity"], ["postcard", "On the postcard"], ["premium", "Premium"], ["claimed", "Claimed"], ["prospects", "Free listings with traffic"]];
+      function $(id) { return document.getElementById(id); }
+      function sum(b) { return LABELS.reduce(function (n, l) { return n + (b[st.period][l[0]] || 0); }, 0); }
+      function pass(b) {
+        if (st.q && b.name.toLowerCase().indexOf(st.q) < 0) return false;
+        if (st.city && b.city !== st.city) return false;
+        var f = st.filter;
+        if (f === "active") return sum(b) > 0;
+        if (f === "postcard") return b.postcard;
+        if (f === "premium") return b.premium;
+        if (f === "claimed") return b.claimed;
+        if (f === "prospects") return !b.premium && !b.postcard && !b.pub && sum(b) > 0;
+        return true;
+      }
+      // This month so far vs. last month scaled to the same number of days, so day 9 isn't compared with a whole month.
+      var pace = (function () {
+        var t = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date()).split("-");
+        return +t[2] / new Date(+t[0], +t[1] - 1, 0).getDate();
+      })();
+      function trend(b, k) {
+        if (st.period !== "thisMonth") return "";
+        var a = b.thisMonth[k] || 0, p = (b.lastMonth[k] || 0) * pace;
+        if (a < 5 && p < 5) return ""; // too small to mean anything
+        if (p < 1) return ' <span class="adm-up">new</span>';
+        var pct = Math.round((a - p) / p * 100);
+        if (Math.abs(pct) < 10) return "";
+        return pct ? ' <span class="' + (pct > 0 ? "adm-up" : "adm-down") + '">' + (pct > 0 ? "+" : "") + pct + "%</span>" : "";
+      }
+      function draw() {
+        var list = all.filter(pass).sort(function (a, b) { return st.sort === "name" ? a.name.localeCompare(b.name) : (b[st.period][st.sort] || 0) - (a[st.period][st.sort] || 0) || a.name.localeCompare(b.name); });
+        var tot = {}; LABELS.forEach(function (l) { tot[l[0]] = list.reduce(function (n, b) { return n + (b[st.period][l[0]] || 0); }, 0); });
+        $("adm-tiles").innerHTML = tiles(tot);
+        $("adm-chips").innerHTML = FILTERS.map(function (f) { return '<button type="button" class="chip' + (st.filter === f[0] ? " active" : "") + '" data-f="' + f[0] + '">' + f[1] + " (" + all.filter(function (b) { var o = st.filter; st.filter = f[0]; var ok = pass(b); st.filter = o; return ok; }).length + ")</button>"; }).join("");
+        var label = PERIODS.filter(function (p) { return p[0] === st.period; })[0][1];
+        $("adm-count").textContent = list.length + " of " + all.length + " listings · " + label + (st.period === "thisMonth" ? " (change vs. last month at the same point)" : "");
+        $("adm-head").innerHTML = "<tr><th>Business</th>" + LABELS.map(function (l) { return "<th>" + tip(l) + "</th>"; }).join("") + "<th></th></tr>";
+        $("adm-body").innerHTML = list.slice(0, st.shown).map(function (b) {
+          var link = base + "?b=" + b.slug + "&key=" + b.key;
+          var tags = (b.postcard ? '<span class="adm-tag">Postcard</span>' : b.premium ? '<span class="adm-tag">Premium</span>' : "") + (b.claimed ? '<span class="adm-tag adm-tag-c">Claimed</span>' : "");
+          return "<tr><td><strong>" + b.name + "</strong>" + tags + '<br><span class="adm-city">' + b.city + "</span></td>" + LABELS.map(function (l) { return "<td>" + (b[st.period][l[0]] || 0) + trend(b, l[0]) + "</td>"; }).join("") +
+            '<td><span class="hq-rowact"><button type="button" class="hq-edit" data-edit="' + b.slug + '">Edit</button><a href="' + link + '" target="_blank" rel="noopener" title="Their private Spotlight Report">Report</a><a href="#" data-copy="' + link + '" title="Copy their private report link">Link</a><a href="#" data-qr="' + b.slug + '" data-qr-name="' + String(b.name).replace(/"/g, "&quot;") + '">QR</a></span></td></tr>';
+        }).join("") || '<tr><td colspan="' + (LABELS.length + 2) + '">Nothing matches.</td></tr>';
+        $("adm-more-wrap").innerHTML = list.length > st.shown ? '<button type="button" class="btn btn-ghost" id="adm-more">Show ' + Math.min(25, list.length - st.shown) + " more (" + (list.length - st.shown) + " left)</button>" : "";
+      }
+      $("adm-q").addEventListener("input", function (e) { st.q = e.target.value.trim().toLowerCase(); if (st.q) st.filter = "all"; st.shown = 25; draw(); });
+      $("adm-city").addEventListener("change", function (e) { st.city = e.target.value; st.shown = 25; draw(); });
+      $("adm-period").addEventListener("change", function (e) { st.period = e.target.value; st.shown = 25; draw(); });
+      $("adm-sort").addEventListener("change", function (e) { st.sort = e.target.value; draw(); });
+      out.addEventListener("click", function (e) {
+        var c = e.target.closest("[data-copy]"); if (c) { e.preventDefault(); navigator.clipboard.writeText(c.getAttribute("data-copy")); c.textContent = "Copied"; return; }
+        var f = e.target.closest("[data-f]"); if (f) { st.filter = f.getAttribute("data-f"); st.shown = 25; draw(); return; }
+        if (e.target.id === "adm-more") { st.shown += 25; draw(); }
+      });
+      draw();
+      // Spotlight HQ listing editor: refresh names, tags and new listings after a save (assets/admin-listing-edit.js).
+      window.HQ_LISTINGS_CHANGED = function () {
+        var now = {}; ((window.CVS && window.CVS.directory) || []).forEach(function (x) { if (!x.sample && x.slug) now[x.slug] = x; });
+        all = all.filter(function (b) { return now[b.slug]; });
+        Object.keys(now).forEach(function (s) { if (!all.some(function (b) { return b.slug === s; })) { var z = {}; LABELS.forEach(function (l) { z[l[0]] = 0; }); all.push({ slug: s, key: "", thisMonth: z, lastMonth: z, last30: z, allTime: z }); } });
+        all.forEach(function (b) { var x = now[b.slug]; b.name = x.name; b.city = x.city || ""; b.premium = !!(x.premium || x.featured); b.postcard = !!x.postcard; b.claimed = !!x.claimed; b.pub = !!x.public; });
+        draw();
+      };
+    }).catch(function () { fail("Could not load the numbers. Try again in a minute."); });
+    return;
+  }
+
+  var slug = q.get("b"), key = q.get("key");
+  if (!slug || !key) {
+    // Admin by sign-in: a signed-in admin account gets the admin key for this tab, then the page reloads into admin mode.
+    fail("Checking your sign-in&hellip;");
+    (function waitAuth(n) {
+      if (!window.CVS_AUTH) return n > 100 ? fail("This page needs the private link we sent you.") : setTimeout(function () { waitAuth(n + 1); }, 100);
+      window.CVS_AUTH.ready.then(function (u) {
+        if (!u) return fail('This page needs the private link we sent you. Site admin? <a href="' + window.CVS_AUTH.signInUrl() + '">Sign in</a>.');
+        window.CVS_AUTH.token().then(function (t) {
+          return fetch(API + "/admin/session", { headers: { Authorization: "Bearer " + t } }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); });
+        }).then(function (r) {
+          if (!r.ok || !r.d.key) return fail("This page needs the private link we sent you.");
+          try { sessionStorage.setItem("cvs_admin", r.d.key); } catch (e) {}
+          location.reload();
+        }).catch(function () { fail("Could not check your sign-in. Try again in a minute."); });
+      });
+    })(0);
+    return;
+  }
+  // The Spotlight Report (assets/stats-report.js) needs the directory and mailing dates, which load after this script.
+  var loaded = new Promise(function (res) { if (document.readyState === "complete") res(); else window.addEventListener("load", res); });
+  document.body.classList.add("is-report");
+  fetch(API + "/stats?b=" + encodeURIComponent(slug) + "&key=" + encodeURIComponent(key)).then(function (r) { return r.json(); }).then(function (d) {
+    return loaded.then(function () {
+      if (d.error) return fail("That link is not valid. Ask us for a fresh one.");
+      window.CVS_REPORT(out, d, slug, LABELS);
+    });
+  }).catch(function () { fail("Could not load your numbers. Try again in a minute."); });
+})();
+</script>
+</main>
+<footer class="site-footer"><div class="stripe"></div><div class="wrap">
+<div class="foot-signup"><div><h4>Get the Pass&rsquo;s good stuff by email</h4><p>Local deals and events for Beaumont, Cherry Valley, Banning and Calimesa.</p></div>
+<form class="signup-form" data-signup="news" novalidate><label class="sr-only" for="fs-email">Email</label><input id="fs-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+<label class="sr-only" for="fs-city">Your city</label><select id="fs-city" name="city"><option value="">Your city</option><option>Beaumont</option><option>Banning</option><option>Cherry Valley</option><option>Calimesa</option><option>Other</option></select>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Sign me up</button><p class="form-status" role="status"></p></form></div>
+<div class="footer-grid">
+<div><a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="sunc"><circle cx="20" cy="22" r="13"/></clipPath></defs>
+<g clip-path="url(#sunc)"><rect x="0" y="9" width="40" height="5" fill="#f0a33a"/><rect x="0" y="15" width="40" height="4" fill="#d9552b"/><rect x="0" y="20" width="40" height="3" fill="#c9667a"/><rect x="0" y="24" width="40" height="2" fill="#5b4a7a"/></g>
+<path d="M2 36 L13 24 L19 30 L26 21 L38 36 Z" fill="#221c18"/></svg><span>Pass Area<small>Spotlight</small><em class="brand-by">by More Views Pro</em></span></a>
+<p style="margin-top:16px;max-width:320px">Events, deals and the businesses your neighbors use, in Beaumont, Cherry Valley, Banning and Calimesa.</p></div>
+<div><h4>Explore</h4><ul><li><a href="events">Events</a></li><li><a href="deals">Deals</a></li><li><a href="directory">Directory</a></li></ul></div>
+<div><h4>Businesses</h4><ul><li><a href="advertise">Advertise on the card</a></li><li><a href="submit">Add a free listing</a></li><li><a href="submit">Submit an event or deal</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+17604225475">(760) 422-5475</a></li><li><a href="about">Who&rsquo;s behind Spotlight</a></li><li><a href="contact">Contact us / suggest a change</a></li><li><a href="legal">Privacy and terms</a></li></ul></div>
+</div>
+<nav class="footer-towns" aria-label="Towns"><h4>Towns</h4><ul><li><a href="directory?city=Beaumont">Beaumont</a></li><li><a href="directory?city=Banning">Banning</a></li><li><a href="directory?city=Cherry%20Valley">Cherry Valley</a></li><li><a href="directory?city=Calimesa">Calimesa</a></li></ul></nav>
+<div class="footer-base"><span>&copy; 2026 MoreViews Pro LLC. Pass Area Spotlight is a <a href="https://moreviews.pro/">More Views Pro</a> product. Also from More Views Pro: <a href="https://coachellavalleyspotlight.com/">Coachella Valley Spotlight</a>. Made for the Pass.</span><span><a href="legal#privacy">Privacy</a> &middot; <a href="legal#terms">Terms</a> &middot; <a href="legal#disclaimer">Disclaimer</a></span></div>
+</div></footer>
+<script src="data/directory.js"></script><script src="data/site.js"></script><script src="assets/app.js?v=20261203bot"></script><script src="assets/admin-owners.js?v=20261207clm"></script><script src="data/mailings.js?v=20261205p"></script><script src="data/formats.js?v=20261205m"></script><script src="assets/admin-mailings.js?v=20261205m"></script><script src="assets/admin-money.js?v=20261118q"></script><script src="assets/admin-signups.js?v=20261106a"></script><script src="assets/admin-backup.js?v=20261103a"></script><script src="assets/admin-submissions.js?v=20261127ls"></script><script src="data/deals.js"></script><script src="assets/admin-cockpit.js?v=20261207clm"></script><script src="assets/admin-reports.js?v=20261203rep"></script><script src="assets/admin-results.js?v=20261123hq"></script><script src="data/routes.js?v=20261127r"></script><script src="assets/admin-routes.js?v=20261111a"></script><script src="assets/admin-hq.js?v=20261118q"></script><script src="assets/admin-board.js?v=20261121fh"></script><script src="assets/admin-campaigns.js?v=20261127h"></script><script src="assets/admin-command.js?v=20261208bills"></script><script src="assets/admin-listing-edit.js?v=20261209hq"></script><script src="assets/admin-advertisers.js?v=20261121av"></script><script src="assets/admin-nav.js?v=20261209hq"></script><script src="data/qr-codes.js"></script><script src="assets/admin-qr.js?v=20261123hq"></script><script src="assets/stats-report.js?v=20261111mm"></script>
+</body>
+</html>

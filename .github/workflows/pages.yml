@@ -1,0 +1,47 @@
+name: Build and deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 8 * * *"   # daily, just after midnight Pacific: drops past events and deals
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history: tools/lastmod.js dates pages by when their content changed
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/build-profiles.js
+      - run: node tools/geocode.js   # map pins for listings added since data/geo.js was last committed
+        continue-on-error: true
+      - run: node tools/build-seo.js
+      - run: node tools/build-brand.js   # last: stamps the data/site.js brand (logo, footer, schema) on every page, generated ones too
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      # GitHub sometimes can't list a just-finished upload yet ("No artifacts named github-pages"),
+      # so wait a moment, and if the first deploy still misses it, wait longer and try once more.
+      - run: sleep 10
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4

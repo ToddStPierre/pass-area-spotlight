@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js). Not loaded for Todd's own browsers (open any page with ?notrack=1 once; ?notrack=0 undoes it) or automated test browsers. -->
+<script>
+(function () {
+  var off = true;
+  try {
+    if (/[?&]notrack=1\b/.test(location.search)) localStorage.setItem("cvs_notrack", "1");
+    if (/[?&]notrack=0\b/.test(location.search)) localStorage.removeItem("cvs_notrack");
+    off = localStorage.getItem("cvs_notrack") === "1";
+  } catch (e) {}
+  if (navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent)) off = true;
+  window.CVS_NOTRACK = off;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  if (off) return;
+  gtag('js', new Date());
+  gtag('config', '');
+  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=";
+  document.head.appendChild(s);
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass Area Business Directory | Pass Area Spotlight</title>
+<meta name="description" content="Find trusted local businesses in Beaumont, Cherry Valley, Banning, Calimesa and across the Pass: plumbers, roofers, AC, pest control, restaurants, clinics and more, with phone numbers and current deals.">
+<meta property="og:title" content="Pass Area Business Directory | Pass Area Spotlight">
+<meta property="og:description" content="Find trusted local businesses in Beaumont, Cherry Valley, Banning, Calimesa and across the Pass: plumbers, roofers, AC, pest control, restaurants, clinics and more, with phone numbers and current deals.">
+<meta property="og:image" content="https://passareaspotlight.com/assets/img/share-card.png">
+<link rel="canonical" href="https://passareaspotlight.com/directory">
+<meta property="og:url" content="https://passareaspotlight.com/directory">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pass Area Spotlight">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..900,100;1,9..144,400..900,100&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=f071d7ed">
+</head>
+<body>
+<header class="site-header"><a class="skip-link" href="#main">Skip to main content</a><div class="stripe"></div><nav class="nav wrap" aria-label="Main">
+<a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="sunc"><circle cx="20" cy="22" r="13"/></clipPath></defs>
+<g clip-path="url(#sunc)"><rect x="0" y="9" width="40" height="5" fill="#f0a33a"/><rect x="0" y="15" width="40" height="4" fill="#d9552b"/><rect x="0" y="20" width="40" height="3" fill="#c9667a"/><rect x="0" y="24" width="40" height="2" fill="#5b4a7a"/></g>
+<path d="M2 36 L13 24 L19 30 L26 21 L38 36 Z" fill="#221c18"/></svg><span>Pass Area<small>Spotlight</small><em class="brand-by">by More Views Pro</em></span></a>
+
+<button class="menu-toggle" aria-expanded="false">Menu</button>
+<ul class="nav-links"><li><a href="events">Events</a></li><li class="has-sub"><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="towns-menu">Towns<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="sub-menu one-col" id="towns-menu"><li><a href="directory?city=Beaumont">Beaumont</a></li><li><a href="directory?city=Banning">Banning</a></li><li><a href="directory?city=Cherry%20Valley">Cherry Valley</a></li><li><a href="directory?city=Calimesa">Calimesa</a></li></ul></li><li><a href="deals">Deals</a></li><li><a href="directory">Directory</a></li></ul>
+<a class="btn btn-nav" href="advertise">Advertise</a>
+</nav></header>
+<main id="main" tabindex="-1">
+
+<section class="page-hero" id="dir-hero"><div class="wrap"><span class="eyebrow"><span class="stripe-mini"></span>Local directory</span><h1 id="dir-h1">The Pass&rsquo;s Local Pros, <span class="grad">Sorted.</span></h1><p>Find a plumber, a pool guy or a great taco in a couple of taps. Businesses on the Spotlight postcard are featured at the top, and premium listings come first in each category.</p><p class="dir-sub" id="dir-sub" hidden></p></div></section>
+<section style="padding-bottom:var(--s5)"><div class="wrap">
+<div class="filters"><label class="sr-only" for="f-q">Search</label><input id="f-q" type="search" placeholder="Search">
+<label class="sr-only" for="f-city">City</label><select id="f-city"><option value="">All cities</option></select><label class="sr-only" for="f-cat">Categories</label><select id="f-cat"><option value="">All categories</option></select></div>
+<div class="quote-card" id="quote" hidden>
+<div class="quote-pitch"><span class="eyebrow"><span class="stripe-mini"></span>Skip the scrolling</span>
+<h2>Need a pro, not a search? We&rsquo;ll find you 3.</h2>
+<p>Tell us what you need done and where. We match you with up to 3 top-rated local businesses who want the work &mdash; they call you, not the other way around.</p>
+<ul class="quote-points"><li>Free, no obligation to hire anyone</li><li>Real Pass Area businesses, not a national lead mill</li><li>Usually hear back within a day</li></ul></div>
+<form class="quote-form" id="quote-form" data-ajax action="https://formspree.io/f/myezyype" data-thanks="Got it! We're matching you with local pros now &mdash; expect a call or text soon.">
+<input type="hidden" name="type" value="quote_request">
+<label class="full">What do you need done?<input name="need" type="text" placeholder="e.g. AC repair, a roof leak, a divorce attorney" required></label>
+<label>Category<select name="category" id="qf-cat" required><option value="">Choose one&hellip;</option><option>Home services</option><option>Automotive</option><option>Legal</option><option>Professional services</option><option>Health and beauty</option><option>Pets</option><option>Other</option></select></label>
+<label>Your city<select name="city" required><option value="">Choose one&hellip;</option><option>Beaumont</option><option>Banning</option><option>Cherry Valley</option><option>Calimesa</option></select></label>
+<label>Your name<input name="name" type="text" autocomplete="name" required></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+<button class="btn full" type="submit">Get matched with 3 local pros &rarr;</button>
+<p class="form-status full" role="status"></p>
+<p class="fine-print full">Who sees this: your request comes to us at Spotlight, and we pass your name, number and request only to the up to 3 local businesses in this directory we pick for your job. Never sold, never added to a mailing list.</p>
+</form>
+</div>
+<div data-browse="directory"><div class="empty">Nothing here yet. Check back soon.</div></div><div class="seo-copy"><h2>About the directory</h2><p>Pass Area Spotlight is a free directory of local businesses across the San Gorgonio Pass: Beaumont, Cherry Valley, Banning and Calimesa. It is built for people who would rather call a local business than a national call center: plumbers, roofers, air conditioning and pest control companies, flooring and wallpaper pros, clinics and acupuncturists, and the restaurants your neighbors keep going back to.</p>
+<p>Every business has its own page with its phone number, website and service area. Premium listings also show hours, photos and current offers. Some of the businesses here also advertise on the Spotlight postcard, which is coming to homes in the Pass. Owners can claim their listing for free and keep it up to date. If you know a local business that should be here, send it in and we will add it at no cost.</p></div><div class="biz-band" style="margin-top:48px"><p><strong>Got a business to list?</strong><br>Send it in. Listing it here is free.</p><a class="btn" href="submit">Submit it</a></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="stripe"></div><div class="wrap">
+<div class="foot-signup"><div><h4>Get the Pass&rsquo;s good stuff by email</h4><p>Local deals and events for Beaumont, Cherry Valley, Banning and Calimesa.</p></div>
+<form class="signup-form" data-signup="news" novalidate><label class="sr-only" for="fs-email">Email</label><input id="fs-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+<label class="sr-only" for="fs-city">Your city</label><select id="fs-city" name="city"><option value="">Your city</option><option>Beaumont</option><option>Banning</option><option>Cherry Valley</option><option>Calimesa</option><option>Other</option></select>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Sign me up</button><p class="form-status" role="status"></p></form></div>
+<div class="footer-grid">
+<div><a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="sunc"><circle cx="20" cy="22" r="13"/></clipPath></defs>
+<g clip-path="url(#sunc)"><rect x="0" y="9" width="40" height="5" fill="#f0a33a"/><rect x="0" y="15" width="40" height="4" fill="#d9552b"/><rect x="0" y="20" width="40" height="3" fill="#c9667a"/><rect x="0" y="24" width="40" height="2" fill="#5b4a7a"/></g>
+<path d="M2 36 L13 24 L19 30 L26 21 L38 36 Z" fill="#221c18"/></svg><span>Pass Area<small>Spotlight</small><em class="brand-by">by More Views Pro</em></span></a>
+<p style="margin-top:16px;max-width:320px">Events, deals and the businesses your neighbors use, in Beaumont, Cherry Valley, Banning and Calimesa.</p></div>
+<div><h4>Explore</h4><ul><li><a href="events">Events</a></li><li><a href="deals">Deals</a></li><li><a href="directory">Directory</a></li></ul></div>
+<div><h4>Businesses</h4><ul><li><a href="advertise">Advertise on the card</a></li><li><a href="submit">Add a free listing</a></li><li><a href="submit">Submit an event or deal</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+17604225475">(760) 422-5475</a></li><li><a href="about">Who&rsquo;s behind Spotlight</a></li><li><a href="contact">Contact us / suggest a change</a></li><li><a href="legal">Privacy and terms</a></li></ul></div>
+</div>
+<nav class="footer-towns" aria-label="Towns"><h4>Towns</h4><ul><li><a href="directory?city=Beaumont">Beaumont</a></li><li><a href="directory?city=Banning">Banning</a></li><li><a href="directory?city=Cherry%20Valley">Cherry Valley</a></li><li><a href="directory?city=Calimesa">Calimesa</a></li></ul></nav>
+<div class="footer-base"><span>&copy; 2026 MoreViews Pro LLC. Pass Area Spotlight is a <a href="https://moreviews.pro/">More Views Pro</a> product. Also from More Views Pro: <a href="https://coachellavalleyspotlight.com/">Coachella Valley Spotlight</a>. Made for the Pass.</span><span><a href="legal#privacy">Privacy</a> &middot; <a href="legal#terms">Terms</a> &middot; <a href="legal#disclaimer">Disclaimer</a></span></div>
+</div></footer>
+<script src="data/events.js"></script><script src="data/deals.js"></script><script src="data/news.js"></script><script src="data/directory.js"></script><script src="data/site.js"></script><script src="assets/app.js?v=20261203bot"></script><script src="data/geo.js?v=20261112"></script><script src="assets/dir-map.js?v=20261112d"></script>
+<script>
+// Filtered arrivals (from the home page "now" button, chips, search): the heading names what the visitor
+// asked for ("Coffee & breakfast spots in Beaumont · 12 places") instead of the generic directory intro.
+// Get 3 Quotes: only shows when the visitor is looking for a hire-a-pro business (a pro category, or a search
+// whose matches are mostly pros, or no filter at all). A breakfast or happy hour search never sees it.
+(function () {
+  var card = document.getElementById("quote"), qfCat = document.getElementById("qf-cat");
+  var fQ = document.getElementById("f-q"), fCity = document.getElementById("f-city"), fCat = document.getElementById("f-cat");
+  var hero = document.getElementById("dir-hero"), h1 = document.getElementById("dir-h1"), sub = document.getElementById("dir-sub");
+  if (!fCat || !hero) return;
+  var intro = hero.querySelector("p:not(.dir-sub)"), h1Orig = h1.innerHTML;
+  var PROS = ["Home services", "Automotive", "Legal", "Professional services", "Health and beauty", "Pets"];
+  var NICE = { breakfast: "Coffee &amp; breakfast spots", brunch: "Brunch spots", coffee: "Coffee spots", tacos: "Tacos", pizza: "Pizza", sushi: "Sushi" };
+  var dir = (window.CVS && window.CVS.directory) || [];
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function text(x) { return Object.keys(x).map(function (k) { return typeof x[k] === "string" ? x[k] : ""; }).join(" ").toLowerCase(); }
+  function matches(term, city, cat) {
+    return dir.filter(function (x) {
+      return (!term || text(x).indexOf(term) > -1) && (!city || x.city === city) && (!cat || x.category === cat || (cat === "Happy hours" && x.happyHour));
+    });
+  }
+  function sync() {
+    var term = fQ ? fQ.value.trim().toLowerCase() : "", city = fCity ? fCity.value : "", cat = fCat.value;
+    var finder = window.CVS_FIND && window.CVS_FIND[new URLSearchParams(location.search).get("find")];
+    var hits = matches(term, city, cat).filter(function (x) { return !finder || finder.test(x); });
+    // quote card
+    if (card) {
+      var pros = hits.filter(function (x) { return PROS.indexOf(x.category) > -1; }).length;
+      card.hidden = finder ? true : cat ? PROS.indexOf(cat) < 0 : (term || city ? pros * 2 < hits.length || !hits.length : false);
+      if (qfCat && cat && [].some.call(qfCat.options, function (o) { return o.value === cat; })) qfCat.value = cat;
+    }
+    // heading
+    if (!term && !city && !cat && !finder) { h1.innerHTML = h1Orig; intro.hidden = false; sub.hidden = true; hero.classList.remove("is-filtered"); return; }
+    var what = (finder && finder.label) || NICE[term] || (cat && term ? esc(cat) + " matching &ldquo;" + esc(term) + "&rdquo;" : cat ? esc(cat) : term ? "&ldquo;" + esc(term) + "&rdquo;" : "Local businesses");
+    h1.innerHTML = what + ' <span class="grad">in ' + esc(city || "the Pass") + '</span>';
+    sub.innerHTML = '<b>' + hits.length + (hits.length === 1 ? ' place' : ' places') + '</b>' + (hits.length ? ', local favorites first. Tap one for the phone, hours and directions.' : '. Try another town or word.') + ' <a href="directory" id="dir-all">See the whole directory &rarr;</a>';
+    intro.hidden = true; sub.hidden = false; hero.classList.add("is-filtered");
+  }
+  sync();
+  [fQ, fCity, fCat].forEach(function (el) { if (el) el.addEventListener("input", sync); });
+  fCat.addEventListener("change", sync);
+  if (fCity) fCity.addEventListener("change", sync);
+})();
+</script>
+</body>
+</html>

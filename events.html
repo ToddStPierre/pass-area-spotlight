@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js). Not loaded for Todd's own browsers (open any page with ?notrack=1 once; ?notrack=0 undoes it) or automated test browsers. -->
+<script>
+(function () {
+  var off = true;
+  try {
+    if (/[?&]notrack=1\b/.test(location.search)) localStorage.setItem("cvs_notrack", "1");
+    if (/[?&]notrack=0\b/.test(location.search)) localStorage.removeItem("cvs_notrack");
+    off = localStorage.getItem("cvs_notrack") === "1";
+  } catch (e) {}
+  if (navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent)) off = true;
+  window.CVS_NOTRACK = off;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  if (off) return;
+  gtag('js', new Date());
+  gtag('config', '');
+  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=";
+  document.head.appendChild(s);
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass Area Events Calendar | Pass Area Spotlight</title>
+<meta name="description" content="Things to do in the Pass this week and this month: festivals, markets, concerts and community events in Beaumont, Cherry Valley, Banning and Calimesa.">
+<meta property="og:title" content="Pass Area Events Calendar | Pass Area Spotlight">
+<meta property="og:description" content="Things to do in the Pass this week and this month: festivals, markets, concerts and community events in Beaumont, Cherry Valley, Banning and Calimesa.">
+<meta property="og:image" content="https://passareaspotlight.com/assets/img/share-card.png">
+<link rel="canonical" href="https://passareaspotlight.com/events">
+<meta property="og:url" content="https://passareaspotlight.com/events">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pass Area Spotlight">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..900,100;1,9..144,400..900,100&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=f071d7ed">
+</head>
+<body>
+<header class="site-header"><a class="skip-link" href="#main">Skip to main content</a><div class="stripe"></div><nav class="nav wrap" aria-label="Main">
+<a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="sunc"><circle cx="20" cy="22" r="13"/></clipPath></defs>
+<g clip-path="url(#sunc)"><rect x="0" y="9" width="40" height="5" fill="#f0a33a"/><rect x="0" y="15" width="40" height="4" fill="#d9552b"/><rect x="0" y="20" width="40" height="3" fill="#c9667a"/><rect x="0" y="24" width="40" height="2" fill="#5b4a7a"/></g>
+<path d="M2 36 L13 24 L19 30 L26 21 L38 36 Z" fill="#221c18"/></svg><span>Pass Area<small>Spotlight</small><em class="brand-by">by More Views Pro</em></span></a>
+
+<button class="menu-toggle" aria-expanded="false">Menu</button>
+<ul class="nav-links"><li><a href="events">Events</a></li><li class="has-sub"><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="towns-menu">Towns<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="sub-menu one-col" id="towns-menu"><li><a href="directory?city=Beaumont">Beaumont</a></li><li><a href="directory?city=Banning">Banning</a></li><li><a href="directory?city=Cherry%20Valley">Cherry Valley</a></li><li><a href="directory?city=Calimesa">Calimesa</a></li></ul></li><li><a href="deals">Deals</a></li><li><a href="directory">Directory</a></li></ul>
+<a class="btn btn-nav" href="advertise">Advertise</a>
+</nav></header>
+<main id="main" tabindex="-1">
+
+<section class="page-hero" id="ev-hero"><div class="wrap city-hero"><div><span class="eyebrow"><span class="stripe-mini"></span>Things to do</span><h1 id="ev-h1">Pass Area <span class="grad">Events Calendar.</span></h1><p>There are <span data-count="events">0</span> upcoming events on the Pass calendar, sorted by date: festivals, markets, concerts, parades and community events in Beaumont, Cherry Valley, Banning and Calimesa. Past events drop off on their own, so everything here is still coming up.</p><p class="dir-sub" id="ev-sub" hidden></p>
+<div class="chips"><a class="chip" href="events?when=weekend">This weekend</a><a class="chip" href="deals">Deals</a><a class="chip" href="directory">Directory</a></div></div></div></section>
+<section style="padding-bottom:var(--s5)"><div class="wrap">
+<div class="filters"><label class="sr-only" for="f-q">Search</label><input id="f-q" type="search" placeholder="Search">
+<label class="sr-only" for="f-city">City</label><select id="f-city"><option value="">All cities</option></select><label class="sr-only" for="f-cat">Categories</label><select id="f-cat"><option value="">All categories</option></select><label class="sr-only" for="f-when">When</label><select id="f-when"><option value="">Any date</option><option value="today">Today</option><option value="weekend">This weekend</option><option value="week">Next 7 days</option><option value="month">This month</option></select></div>
+<div data-browse="events"><div class="empty">Nothing here yet. Check back soon.</div></div><div class="seo-copy"><h2>Things to do in the Pass</h2><p>This calendar collects things to do across the Pass: city festivals and parades, holiday events, markets, concerts, school and church fundraisers and community events. Events are sorted by date, and each one has its own page with the time, venue, city and a link to the organizer's official page for tickets and details.</p>
+<p>Past events drop off the calendar on their own, so what you see is always coming up. The calendar covers Beaumont, Cherry Valley, Banning and Calimesa. Hosting a show, a market, a fundraiser or a class? Send it in. Listing an event is free. Details can change, so check with the organizer before you head out.</p></div><div class="biz-band" style="margin-top:48px"><p><strong>Got an event coming up?</strong><br>Send it in. Listing it here is free.</p><a class="btn" href="submit?type=event#form">Submit it</a></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="stripe"></div><div class="wrap">
+<div class="foot-signup"><div><h4>Get the Pass&rsquo;s good stuff by email</h4><p>Local deals and events for Beaumont, Cherry Valley, Banning and Calimesa.</p></div>
+<form class="signup-form" data-signup="news" novalidate><label class="sr-only" for="fs-email">Email</label><input id="fs-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+<label class="sr-only" for="fs-city">Your city</label><select id="fs-city" name="city"><option value="">Your city</option><option>Beaumont</option><option>Banning</option><option>Cherry Valley</option><option>Calimesa</option><option>Other</option></select>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Sign me up</button><p class="form-status" role="status"></p></form></div>
+<div class="footer-grid">
+<div><a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="sunc"><circle cx="20" cy="22" r="13"/></clipPath></defs>
+<g clip-path="url(#sunc)"><rect x="0" y="9" width="40" height="5" fill="#f0a33a"/><rect x="0" y="15" width="40" height="4" fill="#d9552b"/><rect x="0" y="20" width="40" height="3" fill="#c9667a"/><rect x="0" y="24" width="40" height="2" fill="#5b4a7a"/></g>
+<path d="M2 36 L13 24 L19 30 L26 21 L38 36 Z" fill="#221c18"/></svg><span>Pass Area<small>Spotlight</small><em class="brand-by">by More Views Pro</em></span></a>
+<p style="margin-top:16px;max-width:320px">Events, deals and the businesses your neighbors use, in Beaumont, Cherry Valley, Banning and Calimesa.</p></div>
+<div><h4>Explore</h4><ul><li><a href="events">Events</a></li><li><a href="deals">Deals</a></li><li><a href="directory">Directory</a></li></ul></div>
+<div><h4>Businesses</h4><ul><li><a href="advertise">Advertise on the card</a></li><li><a href="submit">Add a free listing</a></li><li><a href="submit">Submit an event or deal</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+17604225475">(760) 422-5475</a></li><li><a href="about">Who&rsquo;s behind Spotlight</a></li><li><a href="contact">Contact us / suggest a change</a></li><li><a href="legal">Privacy and terms</a></li></ul></div>
+</div>
+<nav class="footer-towns" aria-label="Towns"><h4>Towns</h4><ul><li><a href="directory?city=Beaumont">Beaumont</a></li><li><a href="directory?city=Banning">Banning</a></li><li><a href="directory?city=Cherry%20Valley">Cherry Valley</a></li><li><a href="directory?city=Calimesa">Calimesa</a></li></ul></nav>
+<div class="footer-base"><span>&copy; 2026 MoreViews Pro LLC. Pass Area Spotlight is a <a href="https://moreviews.pro/">More Views Pro</a> product. Also from More Views Pro: <a href="https://coachellavalleyspotlight.com/">Coachella Valley Spotlight</a>. Made for the Pass.</span><span><a href="legal#privacy">Privacy</a> &middot; <a href="legal#terms">Terms</a> &middot; <a href="legal#disclaimer">Disclaimer</a></span></div>
+</div></footer>
+<script src="data/events.js"></script><script src="data/deals.js"></script><script src="data/news.js"></script><script src="data/directory.js"></script><script src="data/site.js"></script><script src="assets/app.js?v=20261203bot"></script>
+<script>
+// Filtered arrivals (the home page "Tonight" button, links with ?when= / ?city=): the heading says what the
+// visitor asked for ("Tonight in the Pass · 5 events") and the intro, chips and calendar box step aside,
+// so the events are the first thing they see. With no filter, the page is unchanged.
+(function () {
+  var hero = document.getElementById("ev-hero"), h1 = document.getElementById("ev-h1"), sub = document.getElementById("ev-sub");
+  var fQ = document.getElementById("f-q"), fCity = document.getElementById("f-city"), fCat = document.getElementById("f-cat"), fWhen = document.getElementById("f-when");
+  var browse = document.querySelector('[data-browse="events"]');
+  if (!hero || !h1 || !browse) return;
+  var intro = hero.querySelector("p:not(.dir-sub)"), h1Orig = h1.innerHTML;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function sync() {
+    var term = fQ ? fQ.value.trim() : "", city = fCity ? fCity.value : "", cat = fCat ? fCat.value : "", when = fWhen ? fWhen.value : "";
+    if (!term && !city && !cat && !when) { h1.innerHTML = h1Orig; intro.hidden = false; sub.hidden = true; hero.classList.remove("is-filtered"); return; }
+    var late = new Date().getHours() >= 16;
+    var w = { today: late ? "Tonight" : "Today", weekend: "This weekend", week: "The next 7 days", month: "This month" }[when] || "Coming up";
+    var what = cat ? esc(cat) + " &middot; " + w.toLowerCase() : term ? "&ldquo;" + esc(term) + "&rdquo; &middot; " + w.toLowerCase() : w;
+    h1.innerHTML = what + ' <span class="grad">in ' + esc(city || "the Pass") + '</span>';
+    var n = browse.querySelectorAll("article.event").length;
+    sub.innerHTML = '<b>' + n + (n === 1 ? ' event' : ' events') + '</b>' + (n ? ', soonest first. Tap one for times, tickets and directions.' : '. Try another day or town.') + ' <a href="events">See the full calendar &rarr;</a>';
+    intro.hidden = true; sub.hidden = false; hero.classList.add("is-filtered");
+  }
+  sync();
+  [fQ, fCity, fCat, fWhen].forEach(function (el) { if (el) { el.addEventListener("input", function () { setTimeout(sync, 0); }); el.addEventListener("change", function () { setTimeout(sync, 0); }); } });
+})();
+</script>
+</body>
+</html>
