@@ -125,7 +125,9 @@ ${owner ? (b.claimed ? '<p><span class="claimed-badge">&#10003; Verified by owne
 </div></section>
 ${related.length ? `<section class="pf-related"><div class="wrap"><h2 class="month-head"><span class="stripe-mini"></span>More ${esc(/^(Italian|Mexican|Asian|Latin|Mediterranean|American|Vegan)\b/.test(kind) ? kind : kind.charAt(0).toLowerCase() + kind.slice(1))} nearby</h2><div class="grid">${related.map(x => `<a class="card pf-rel" href="business/${slugOf(x)}/"><span class="meta">${esc(x.service || x.category)} &middot; ${esc(x.city)}</span><b>${esc(x.name)}</b><span>${esc(x.blurb)}</span></a>`).join("")}</div></div></section>` : ""}
 </div>
-<div class="wrap"><div class="biz-band"><p><strong>Own a local business?</strong><br>List it free, or go Premium for photos, hours, offers and monthly stats.</p><a class="btn" href="advertise#plans">See listing plans</a></div></div>
+<div class="wrap"><div class="biz-band">${INFO.premium === false // a site without Premium (data/site.js): free listing + the postcard, no plans pitch
+  ? '<p><strong>Own a local business?</strong><br>List it free, or claim yours to keep your details right and see your views and calls.</p><a class="btn" href="submit">List my business free</a>'
+  : '<p><strong>Own a local business?</strong><br>List it free, or go Premium for photos, hours, offers and monthly stats.</p><a class="btn" href="advertise#plans">See listing plans</a>'}</div></div>
 </main>
 ${footer}
 <script src="assets/app.js?v=20261203bot"></script>
