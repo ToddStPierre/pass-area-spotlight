@@ -16,8 +16,8 @@
     towns: ["Beaumont", "Cherry Valley", "Banning", "Calimesa"],   // the town pages (city/<town>/ and this-weekend/<town>/)
     townCenters: { "Beaumont": [33.929, -116.977], "Cherry Valley": [33.972, -116.977], "Banning": [33.925, -116.876], "Calimesa": [34.004, -117.062] },
     badge: false,                                    // no "Find us on" badge images for the Pass yet
-    theme: "assets/theme-pass.css",                 // the Pass look: cherries and the stagecoach road
-    themeFonts: "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap",
+    theme: "assets/theme-pass.css",                 // the Pass look: "Orchard" (blossom, cherry, Fraunces + Figtree), chosen 2026-12-10
+    themeFonts: "https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..700;1,400..700&display=swap",
     geoBox: { s: 33.85, n: 34.1, w: -117.15, e: -116.75 },     // map pins outside this box are thrown out
     dataFiles: ["events", "deals", "news", "directory"],         // data files the generated pages load
     domain: "passareaspotlight.com",

@@ -1,56 +1,169 @@
-/* Pass Area Spotlight theme: cherry orchards and the stagecoach road.
+/* Pass Area Spotlight theme: "Orchard" (chosen by Todd 2026-12-10).
    Loaded after style.css on every page (data/site.js "theme"; build-brand adds the link).
-   Palette: blossom paper, walnut ink, Bing-cherry red, orchard leaf, saddle leather,
-   Concord-coach wheel gold, San Gorgonio snowcap blue. Display type: Alfa Slab One
-   (Clarendon-style wood type, like coach lettering and 1880s posters). */
+   Light and airy: blossom paper, deep Bing-cherry ink, cherry red for actions, orchard green.
+   Headlines in Fraunces (already loaded by style.css), body in Figtree (data/site.js themeFonts).
+   The previous cherries-and-stagecoach theme is backed up in Valley Hub/04-live/backup/. */
 
 :root {
-  --sand: #f7ece8;
-  --paper: #fff8f5;
-  --ink: #2b1a17;
-  --ink-2: #6a4e45;
-  --line: #e8d3cb;
-  --sun: #8e1630;
-  --sun-deep: #6e0f24;
-  --sund: #5a0c1d;
-  --gold: #d9a441;
-  --rose: #c62839;
-  --dusk: #7a4b2a;
-  --palm: #2f5a34;
-  --palm-soft: #e2ebdd;
-  --pool: #b9cdda;
-  --display: "Alfa Slab One", Rockwell, "Roboto Slab", Georgia, serif;
+  --sand: #f8ecec;
+  --paper: #ffffff;
+  --ink: #4a0b18;
+  --ink-2: #7a5a60;
+  --line: #eed5d8;
+  --sun: #a8132c;
+  --sun-deep: #84101f;
+  --sund: #4a0b18;
+  --gold: #e59aa6;
+  --rose: #a8132c;
+  --dusk: #4a0b18;
+  --palm: #2e4529;
+  --palm-soft: #e7eee3;
+  --pool: #eed5d8;
+  --radius: 22px;
+  --shadow: 0 1px 2px rgba(74, 11, 24, .04), 0 24px 48px -30px rgba(74, 11, 24, .28);
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --body: "Figtree", system-ui, sans-serif;
   --mono: var(--body);
 }
-body { background: var(--sand); font-synthesis: none; }
 
-/* Alfa Slab One has one weight and no italic: keep display text upright and at its own weight. */
-h1, h2, h3, .brand span, .h-marq span { font-weight: 400; letter-spacing: 0; }
-h1 em, h2 em, h3 em { font-style: normal; }
-.h-mono, .eyebrow { letter-spacing: .01em; text-transform: none; font-weight: 600; }
+body { background: var(--sand); color: var(--ink); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.015em; font-variation-settings: "SOFT" 50, "opsz" 144; }
+h3 { font-weight: 500; }
+a { color: var(--sun); }
+.stripe, .stripe-mini { display: none; }
+.eyebrow, .h-mono, .card .meta { font-family: var(--body); text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 14px; }
+.eyebrow { color: var(--palm); }
+.grad { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--sun); }
+:focus-visible { outline-color: var(--sun) !important; }
 
-.site-header { background: rgba(247, 236, 232, .93); }
-.site-footer { background: #4a0e1c; color: #f3dcd6; border-top: 2px solid var(--ink); }
-.site-footer a { color: #fff8f5; }
-.site-footer .brand-by, .site-footer .footer-base { color: #e0b8ae; }
+/* Header */
+.site-header { background: rgba(248, 236, 236, .9); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+.nav { min-height: 84px; }
+.brand { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -.01em; color: var(--ink); }
+.brand-by { font-family: var(--display); font-style: italic; font-size: 13px; font-weight: 400; color: var(--ink-2); }
+.nav-links a, .nav-links .sub-toggle { color: var(--ink); font-weight: 500; }
 
-/* Home hero */
-.h-hero h1 { font-size: clamp(46px, 7.2vw, 104px); line-height: .95; white-space: normal; }
-.h-hero .lede { max-width: 34ch; }
+/* Buttons, chips, search */
+.btn { background: var(--sun); color: #fff; border-radius: 999px; box-shadow: none; font-family: var(--body); font-weight: 600; transition: background .2s, color .2s; }
+.btn:hover { background: var(--ink); transform: none; box-shadow: none; }
+.btn-ghost, .btn.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-ghost:hover, .btn.btn-ghost:hover { background: var(--ink); color: var(--sand); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-ink { background: var(--ink); }
+.btn-ink:hover { background: var(--sun); }
+.btn-palm { background: var(--palm); box-shadow: none; }
+.nav .btn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.nav .btn:hover { background: var(--ink); color: var(--sand); }
+.chip { background: rgba(255, 255, 255, .6); border: 1px solid var(--line); color: var(--ink); }
+.chip:hover, .chip.active { background: #fff; border-color: var(--ink); color: var(--ink); }
+.chip i { display: none; }
+.chip.chip-feature { background: var(--sun); border-color: var(--sun); }
+.search { background: #fff; border: 0; padding: 8px; box-shadow: 0 30px 60px -30px rgba(74, 11, 24, .35); }
+.search:focus-within { box-shadow: 0 0 0 2px var(--sun), 0 30px 60px -30px rgba(74, 11, 24, .35); }
 
-/* The town strip: a cherry between each town. */
-.h-marq span::after {
-  content: ""; display: inline-block; width: .42em; height: .42em; margin: 0 .2em .12em .7em;
-  border-radius: 50%; background: var(--rose); box-shadow: .3em .05em 0 var(--sun); vertical-align: middle;
+/* Cards */
+.card { background: #fff; border: 0; border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
+.card h3 { font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.15; }
+.card .meta { color: var(--palm); font-size: 13px; }
+.card .card-link { color: var(--sun); }
+.card.featured { box-shadow: 0 0 0 2px var(--gold), var(--shadow); }
+
+/* Owner band (home and other pages) */
+.owner-band { background: var(--ink); color: #f2d9dc; }
+.owner-band p { color: #e3c3c8; }
+.owner-band .eyebrow { color: var(--gold) !important; }
+.owner-band em { color: var(--gold) !important; }
+
+/* Footer */
+.site-footer { background: var(--ink); color: #e9cbd0; border-top: 0; }
+.site-footer a { color: #fff; }
+.site-footer h4 { font-family: var(--body); font-weight: 600; color: #fff; }
+.site-footer .brand { color: #fff; }
+.site-footer .brand-by, .site-footer .footer-base { color: #c79da5; }
+.site-footer .btn { background: var(--sun); color: #fff; box-shadow: none; }
+.site-footer .btn:hover { background: #fff; color: var(--ink); }
+.foot-signup h4 { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 32px; }
+
+/* ===== Home page (Orchard layout, index.html) ===== */
+.o-hero { position: relative; overflow: hidden; padding: 110px 0 260px; }
+.o-hero h1 { font-weight: 400; font-size: clamp(54px, 8vw, 124px); line-height: .95; letter-spacing: -.02em; max-width: 7.6em; margin: 0; position: relative; z-index: 2; font-variation-settings: "SOFT" 50, "opsz" 144; }
+.o-hero h1 em { display: block; font-style: italic; padding-left: 1.1em; }
+.o-hero .lede { position: relative; z-index: 2; max-width: 30em; font-size: 19px; color: var(--ink-2); margin: 34px 0 36px; }
+.o-hero .search { position: relative; z-index: 2; margin-top: 0; }
+.o-hero .chips { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.o-hero .hero-byline { position: relative; z-index: 2; margin-top: 30px; color: var(--ink-2); }
+.o-branch { position: absolute; right: -90px; top: 40px; width: min(640px, 46vw); z-index: 1; pointer-events: none; }
+.o-branch .sway { transform-origin: 720px 40px; animation: oSway 9s ease-in-out infinite; }
+@keyframes oSway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(1.4deg); } }
+.o-ridge { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 240px; z-index: 0; }
+
+.o-sec { padding: 120px 0; }
+.o-sec.white { background: #fff; }
+.o-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 56px; flex-wrap: wrap; }
+.o-head h2 { font-size: clamp(40px, 5vw, 68px); line-height: 1; margin: 0; }
+.o-head p { max-width: 26em; color: var(--ink-2); margin: 0; }
+
+.o-towns { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.o-town { display: block; text-decoration: none; color: var(--ink); padding: 34px 28px 40px; border-right: 1px solid var(--line); }
+.o-town:first-child { padding-left: 0; }
+.o-town:last-child { border-right: 0; }
+.o-town h3 { font-style: italic; font-weight: 400; font-size: 38px; line-height: 1.05; margin: 0 0 12px; transition: color .2s; }
+.o-town:hover h3 { color: var(--sun); }
+.o-town .n { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.o-town p { font-size: 15px; color: var(--ink-2); margin: 12px 0 0; max-width: 18em; }
+
+.o-season { background: var(--ink); color: var(--sand); }
+.o-season .o-head p { color: #d9b9be; }
+.o-season h2 { color: #fff; }
+.o-ev-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; }
+.o-ev { border-radius: 28px; padding: 44px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; background: #5e1424; }
+.o-ev.big { background: var(--sun); }
+.o-ev .when { font-family: var(--display); font-style: italic; font-size: 22px; opacity: .9; }
+.o-ev h3 { font-size: clamp(38px, 4vw, 58px); line-height: 1; font-weight: 400; color: #fff; margin: 0; }
+.o-ev p { max-width: 24em; color: #f2d9dc; margin: 16px 0 0; }
+.o-ev svg { position: absolute; right: -40px; top: -40px; width: 200px; opacity: .18; }
+.o-season .o-list { margin-top: 28px; }
+.o-season .o-list .card { color: var(--ink); }
+.o-season .o-list:has(> .empty:only-child) { display: none; }
+.o-note { margin: 34px 0 0; color: #d9b9be; font-size: 15px; }
+.o-note a { color: #fff; }
+
+.o-deals:has([data-list] > .empty:only-child) { display: none; }
+
+.o-cats { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; border-top: 1px solid var(--line); }
+.o-cat { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.o-cat span:first-child { font-family: var(--display); font-size: 30px; line-height: 1.1; transition: padding .25s, color .25s; }
+.o-cat:hover span:first-child { padding-left: 10px; color: var(--sun); }
+.o-cat span:last-child { font-size: 14px; color: var(--ink-2); }
+.o-picks { margin-top: 72px; grid-template-columns: repeat(3, 1fr); }
+.o-dir-foot { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 44px; }
+
+.o-match { margin-top: 90px; background: var(--palm-soft); border-radius: 32px; padding: 56px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+.o-match h3 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; font-weight: 400; margin: 0 0 12px; }
+.o-match p { color: var(--ink-2); margin: 0; }
+.o-match small { display: block; color: var(--ink-2); margin-top: 14px; font-size: 13px; }
+.o-match .h-btns { justify-self: end; }
+
+.o-owners { padding: 0 0 120px; }
+.o-owner-box { background: var(--line); border-radius: 36px; padding: 72px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: start; }
+.o-owner-box h2 { font-size: clamp(38px, 4.4vw, 60px); line-height: 1.02; margin: 0; }
+.o-owner-box > div > p { color: var(--ink-2); margin: 22px 0 28px; max-width: 30em; }
+.o-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; margin-top: 36px; }
+.o-stat b { display: block; font-family: var(--display); font-weight: 400; font-size: 54px; line-height: 1; letter-spacing: -.02em; }
+.o-stat span { font-size: 14px; color: var(--ink-2); }
+.o-owner-tool { background: #fff; border-radius: 24px; padding: 28px; box-shadow: var(--shadow); }
+.o-owner-tool .ol p { color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .o-hero { padding: 64px 0 230px; }
+  .o-branch { width: 115vw; right: -45vw; top: auto; bottom: 60px; opacity: .45; }
+  .o-picks, .o-towns, .o-cats, .o-ev-grid, .o-owner-box, .o-match { grid-template-columns: 1fr; }
+  .o-town, .o-town:first-child { border-right: 0; border-bottom: 1px solid var(--line); padding: 24px 0; }
+  .o-sec { padding: 80px 0; }
+  .o-owner-box, .o-match { padding: 36px 24px; border-radius: 28px; }
+  .o-match .h-btns { justify-self: start; }
+  .o-ev { padding: 32px; min-height: 300px; }
 }
-
-/* Hero art: the coach's wheels turn, the cherries swing a little, blossoms drift. */
-@keyframes pWheel { to { transform: rotate(-360deg); } }
-@keyframes pBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
-@keyframes pSwing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-.h-art .wheel { transform-box: fill-box; transform-origin: 50% 50%; animation: pWheel 2.4s linear infinite; }
-.h-art .coach { animation: pBob .6s ease-in-out infinite; }
-.h-art .cherries { transform-box: fill-box; transform-origin: 50% 0; animation: pSwing 6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .h-art .wheel, .h-art .coach, .h-art .cherries { animation: none !important; }
+  .o-branch .sway { animation: none !important; }
+  .o-cat span:first-child, .o-town h3 { transition: none; }
 }
