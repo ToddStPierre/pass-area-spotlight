@@ -207,7 +207,7 @@
       var href = inTown ? ROOT + "local/" + slugify(t) + "/" + slugify(c.label) + "/" : t ? ROOT + "directory?category=" + encodeURIComponent(c.label) + "&city=" + encodeURIComponent(t) : ROOT + "local/" + slugify(c.label) + "/";
       // directory?category= only knows broad categories, so a service-only match in a town falls back to its valley page.
       if (t && !inTown && !CATS.some(function (k) { return k.label === c.label && (D.directory || []).some(function (b) { return b.category === c.label; }); })) href = ROOT + "local/" + slugify(c.label) + "/";
-      return row({ href: href, icon: ICON.cat, title: hi(c.label, w) + (t ? " in " + esc(t) : ""), sub: (function (n) { return n + (n === 1 ? " business" : " businesses"); })(t ? (c.byCity[t] || 0) : c.n) + (t ? "" : " across the valley"), type: "category", target: c.label });
+      return row({ href: href, icon: ICON.cat, title: hi(c.label, w) + (t ? " in " + esc(t) : ""), sub: (function (n) { return n + (n === 1 ? " business" : " businesses"); })(t ? (c.byCity[t] || 0) : c.n) + (t ? "" : " across " + ((window.SITE && window.SITE.region) || "the valley")), type: "category", target: c.label });
     }));
     html += group("Businesses", res.biz.map(function (b) {
       var slug = b.slug || slugify(b.name), prem = b.premium || b.featured;

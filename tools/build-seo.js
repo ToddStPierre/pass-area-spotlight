@@ -121,10 +121,10 @@ for (const p of landing) {
   const allPublic = items.length && items.every(b => b.public);
   const somePublic = items.some(b => b.public);
   const countLine = p.category && !allPublic && somePublic
-    ? `${items.length} ${p.category.toLowerCase()}${/[^is]s$/i.test(p.category) ? "" : " places"} are listed${p.city ? " in " + p.city : " across the valley"} right now, including ${andList(names)}. Each one has its own page with the location and details.`
+    ? `${items.length} ${p.category.toLowerCase()}${/[^is]s$/i.test(p.category) ? "" : " places"} are listed${p.city ? " in " + p.city : " across " + (INFO.region || "the valley")} right now, including ${andList(names)}. Each one has its own page with the location and details.`
     : allPublic
-    ? `${items.length} ${p.category.toLowerCase()}${/[^is]s$/i.test(p.category) ? "" : " places"} are listed${p.city ? " in " + p.city : " across the valley"} right now, including ${andList(names)}. Each one has its own page with the location, details and a link to the official site.`
-    : `${items.length} ${p.category ? p.category.toLowerCase() + (/[^is]s$/i.test(p.category) && !/services$/i.test(p.category) ? " are" : " businesses are") : "local businesses are"} listed${p.city ? " in " + p.city : " across the valley"} right now, including ${andList(names)}. Each one has its own page with the phone number, website and details, and premium listings show current offers.`;
+    ? `${items.length} ${p.category.toLowerCase()}${/[^is]s$/i.test(p.category) ? "" : " places"} are listed${p.city ? " in " + p.city : " across " + (INFO.region || "the valley")} right now, including ${andList(names)}. Each one has its own page with the location, details and a link to the official site.`
+    : `${items.length} ${p.category ? p.category.toLowerCase() + (/[^is]s$/i.test(p.category) && !/services$/i.test(p.category) ? " are" : " businesses are") : "local businesses are"} listed${p.city ? " in " + p.city : " across " + (INFO.region || "the valley")} right now, including ${andList(names)}. Each one has its own page with the phone number, website and details${INFO.premium === false ? "." : ", and premium listings show current offers."}`;
   const related = landing.filter(o => o !== p && (
     (p.kind === "city" && o.kind === "combo" && o.city === p.city) ||
     (p.kind === "category" && ((o.kind === "combo" && o.category === p.category) || o.kind === "category")) ||
@@ -136,7 +136,7 @@ for (const p of landing) {
   const near = p.kind === "combo" ? landing.filter(o => o.kind === "combo" && o.category === p.category && o.city !== p.city)
     .sort((x, y) => cityDist(p.city, x.city) - cityDist(p.city, y.city)).slice(0, 3) : [];
   const nearLine = near.length ? `<p class="near-line">More ${esc(p.category.toLowerCase())} nearby: ${andList(near.map(o => `<a href="${o.path}">${esc(o.city)}</a>`))}.</p>` : "";
-  const label = o => o.kind === "city" ? `All businesses in ${o.city}` : o.kind === "category" ? `${o.category}, valley-wide` : `${o.category} in ${o.city}`;
+  const label = o => o.kind === "city" ? `All businesses in ${o.city}` : o.kind === "category" ? `${o.category}, ${INFO.wide || "valley-wide"}` : `${o.category} in ${o.city}`;
   // Activity pages (dog parks, hiking trails) get a hero photo, valley-wide and per city.
   const ACT_PHOTO = { "Dog parks": "dog-parks", "Hiking trails": "hiking-trails", "Pickleball": "pickleball", "Tennis": "tennis", "Swimming & water parks": "swimming", "Museums & attractions": "attractions", "Skate parks": "skate-parks", "Disc golf": "disc-golf", "Bowling": "bowling" };
   // Drawn illustrations (no photo credit needed) for pages with no freely licensed photo.
@@ -457,7 +457,7 @@ console.log(`sitemap.xml: ${googleUrls.length} pages (${heldPaths.size} thin lis
   const L = (u, label, note) => has(u.split("#")[0]) ? `- [${label}](${SITE}/${u})${note ? ": " + note : ""}` : "";
   const biz = list.filter(b => !b.public), places = list.filter(b => b.public), golfCount = ((golfCtx.window.CVS || {}).golf || []).length;
   const cityLinks = landing.filter(p => p.kind === "city" && p.index).sort((a, b) => b.items.length - a.items.length).map(p => L(p.path, `${p.city} businesses`, `${p.items.length} listed`));
-  const catLinks = landing.filter(p => p.kind === "category" && p.index).sort((a, b) => b.items.length - a.items.length).slice(0, 25).map(p => L(p.path, p.category, `${p.items.length} listed valley-wide`));
+  const catLinks = landing.filter(p => p.kind === "category" && p.index).sort((a, b) => b.items.length - a.items.length).slice(0, 25).map(p => L(p.path, p.category, `${p.items.length} listed ${INFO.wide || "valley-wide"}`));
   const weekend = weekendPaths.map(u => L(u, u === "this-weekend/" ? "This weekend in the " + INFO.place : "This weekend in " + u.split("/")[1].replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())));
   // The valley's intro; a site that sets its own towns in data/site.js gets one written from its settings.
   const about = INFO.towns ? `A free local guide for people who live in ${INFO.areaServed}. It lists local events, deals and ${biz.length} independent local businesses with real phone numbers. Run by ${INFO.company}. Updated ${BUILT_DAY}.`

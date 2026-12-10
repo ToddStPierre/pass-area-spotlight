@@ -11,7 +11,8 @@
     name: "Pass Area Spotlight",         // full product name
     place: "Pass Area",                  // first line of the logo, and "the ___" in copy
     product: "Spotlight",                       // second line of the logo
-    region: "the Pass",                       // how the copy refers to the area
+    region: "the Pass",
+    wide: "Pass-wide",                           // "Auto repair, Pass-wide" on category links (valley: "valley-wide")                       // how the copy refers to the area
     areaServed: "San Gorgonio Pass, California (Beaumont, Cherry Valley, Banning and Calimesa)",
     towns: ["Beaumont", "Cherry Valley", "Banning", "Calimesa"],   // the town pages (city/<town>/ and this-weekend/<town>/)
     townCenters: { "Beaumont": [33.929, -116.977], "Cherry Valley": [33.972, -116.977], "Banning": [33.925, -116.876], "Calimesa": [34.004, -117.062] },
