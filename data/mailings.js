@@ -10,4 +10,5 @@
    Several cards per route can be open at once (2026-11-11): each card's spots are kept separately in the Worker.
    After a card mails, remove its line. Move unsold holds to a later card from the admin Postcard board. */
 window.CVS_MAILINGS = [
+  {"route":"west-beaumont","name":"Beaumont - West Beaumont","area":"West Beaumont 92223, Oak Valley to Cherry Valley Blvd","homes":"4,932 homes","mail":"2027-03-05","deadline":"2027-02-23","minSold":8,"format":"9x12","minDollars":3500}
 ];
