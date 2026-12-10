@@ -15,6 +15,7 @@
     areaServed: "San Gorgonio Pass, California (Beaumont, Cherry Valley, Banning and Calimesa)",
     towns: ["Beaumont", "Cherry Valley", "Banning", "Calimesa"],   // the town pages (city/<town>/ and this-weekend/<town>/)
     townCenters: { "Beaumont": [33.929, -116.977], "Cherry Valley": [33.972, -116.977], "Banning": [33.925, -116.876], "Calimesa": [34.004, -117.062] },
+    geoBox: { s: 33.85, n: 34.1, w: -117.15, e: -116.75 },     // map pins outside this box are thrown out
     dataFiles: ["events", "deals", "news", "directory"],         // data files the generated pages load
     domain: "passareaspotlight.com",
     url: "https://passareaspotlight.com",
