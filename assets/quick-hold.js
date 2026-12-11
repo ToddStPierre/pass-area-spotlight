@@ -336,9 +336,9 @@
     var r = route0(p.route), m = card(p.route, p.mails[0]), when = p.pass ? p.mails.map(shortDate).join(", ") + " mailings" : shortDate(p.mails[0]) + " card";
     var where = p.extra ? r.name + " (Spot " + spotTxt(p) + ") and " + route0(p.extra.route).name + " (Spot " + spotTxt({ route: p.extra.route, mail: p.mails[0], position: p.extra.pos }) + ")" : r.name;
     fetch(NOTIFY, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({
-      _subject: "Coachella Valley Spotlight: " + p.business + (payNow ? " is paying online for " : " wants ") + (p.pass ? (p.extra ? "a 2-CARD SEASON PASS, " : "a SEASON PASS, ") : p.extra ? "a TWO-ROUTE DEAL (" + p.price + "), " : "") +(p.extra ? "" : "Spot " + spotTxt(p) + " ") + "(" + p.category + ") on " + where + ", " + when + " [quick hold]",
+      _subject: ((window.SITE && window.SITE.name) || "Coachella Valley Spotlight") + ": " + p.business + (payNow ? " is paying online for " : " wants ") + (p.pass ? (p.extra ? "a 2-CARD SEASON PASS, " : "a SEASON PASS, ") : p.extra ? "a TWO-ROUTE DEAL (" + p.price + "), " : "") +(p.extra ? "" : "Spot " + spotTxt(p) + " ") + "(" + p.category + ") on " + where + ", " + when + " [quick hold]",
       name: p.name, business: p.business, email: p.email, phone: p.phone, notes: p.notes, referred_by: (window.CVS_REF && window.CVS_REF()) || "", route: where, mailing: p.mails.join(", "), spot: spotTxt(p), size: p.size, price: p.pass ? p.price + " for " + p.mails.length + " mailings" + (p.extra ? " on 2 cards" : "") : p.extra ? p.price + " for both routes, 1 mailing each (two-route deal)" : p.price + " per mailing", category: p.category,
-      source: "coachellavalleyspotlight.com / reserve quick hold" }) }).catch(function () {});
+      source: ((window.SITE && window.SITE.domain) || "coachellavalleyspotlight.com") + " / reserve quick hold" }) }).catch(function () {});
     ga(payNow ? "spot_pay_now" : "spot_hold", { route: p.route, mail: p.mails[0], pass: p.pass, cards: p.extra ? 2 : 1, spots: 1, category: p.category, mode: "quick", ref: (window.CVS_REF && window.CVS_REF()) || "" });
     var pay = payUrl(p);
     if (payNow && pay) {

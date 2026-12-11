@@ -63,7 +63,7 @@
       ? ['<li class="ol-step ol-done"><b>', 'Premium</b><span>Already Premium: photos, hours, your offer and placement above Basic listings.</span></li>']
       : ['<li class="ol-step"><b>', 'Stand out with Premium</b><span>Photos, hours and your special right on the listing, placed above the free listings, plus monthly stats. $49 a month.</span><a class="btn btn-ghost" href="' + ROOT + 'advertise#plans" data-ol="premium">See Premium</a></li>']);
     steps.push(!CARD
-      ? ['<li class="ol-step"><b>', 'Get on the postcard waitlist</b><span>The Spotlight postcard is coming to ' + esc(S.region || "your area") + '. One business per category, and the waitlist gets first pick.</span><a class="btn btn-ghost" href="' + ROOT + 'advertise#waitlist" data-ol="postcard">Join the waitlist</a></li>']
+      ? ['<li class="ol-step"><b>', 'Get on the first postcard</b><span>The first ' + esc(S.name || "Spotlight") + ' postcard goes to 4,932 West Beaumont homes on March 5. One business per category, and booking is open now.</span><a class="btn btn-ghost" href="' + ROOT + 'reserve" data-ol="postcard">Hold your spot</a></li>']
       : b.postcard
       ? ['<li class="ol-step ol-done"><b>', 'On the postcard</b><span>You&rsquo;re on the current Spotlight postcard. Thank you!</span></li>']
       : ['<li class="ol-step"><b>', 'Land in nearly 5,000 mailboxes</b><span data-ol-spots>One business per category on the shared postcard, from $300, with Premium free while it runs. Checking open spots&hellip;</span><a class="btn btn-ghost" href="' + ROOT + 'coverage-map" data-ol="postcard">See routes and spots</a></li>']);

@@ -16,7 +16,7 @@
   var front = document.getElementById("picker-front"), back = document.getElementById("picker-back");
   var shell = document.getElementById("picker-form-shell"), title = document.getElementById("picker-form-title");
   var form = document.getElementById("picker-form"), cat = document.getElementById("pf-category"), msg = document.getElementById("picker-msg");
-  var route = "el-paseo", pending = null, size = 1, openNow = {}, loadSeq = 0;
+  var route = (tabs[0] && tabs[0].getAttribute("data-route")) || "el-paseo", pending = null, size = 1, openNow = {}, loadSeq = 0;
   // Ad sizes: blocks of spots on one side of the card (4 across, 2 down).
   var SIZES = { 1: { name: "1-spot", label: "1 spot", dims: "2.7\u2033 x 2.6\u2033", price: 300 }, 2: { name: "2-spot", label: "2 spots", dims: "5.4\u2033 x 2.6\u2033", price: 550 }, 4: { name: "4-spot", label: "4 spots", dims: "5.4\u2033 x 5.2\u2033", price: 1000 }, 8: { name: "full-side", label: "Full side", dims: "all 8 spots on one side", price: 2000 } };
   // Stripe Payment Links, one per ad size. Leave a size "" to hide its Pay button (hold-only).
@@ -137,7 +137,7 @@
   }
   // Draw the 9 x 12 card: the banner on each side, then each spot where it sits on the printed card.
   function draw9(r, d) {
-    [front, back].forEach(function (g, i) { var head = document.createElement("div"); head.className = "spot9-head"; head.innerHTML = "<b>Coachella Valley Spotlight</b><span>Side " + (i ? "B" : "A") + "</span>"; head.setAttribute("aria-hidden", "true"); g.appendChild(head); });
+    [front, back].forEach(function (g, i) { var head = document.createElement("div"); head.className = "spot9-head"; head.innerHTML = "<b>" + ((window.SITE && window.SITE.name) || "Coachella Valley Spotlight") + "</b><span>Side " + (i ? "B" : "A") + "</span>"; head.setAttribute("aria-hidden", "true"); g.appendChild(head); });
     var byPos = {}; d.positions.forEach(function (p) { byPos[p.position] = p; });
     F9.map.forEach(function (s) {
       var p = byPos[s.pos] || { position: s.pos, status: "open" }, k = state(p.status), z = S9(s.size);
@@ -222,9 +222,9 @@
       .then(function (r) {
         if (!r.ok) { msg.textContent = r.d.error || "That spot just got taken. Pick another one."; btn.disabled = false; load(route, true); return; }
         fetch(NOTIFY, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({
-          _subject: "Coachella Valley Spotlight: " + p.business + (payNow ? " is paying online for " : " wants ") + (p.positions.length === 1 ? "Spot " + spotName(p.position) : p.size + " (Spots " + p.positions.map(spotName).join(", ") + ")") + " (" + p.category + ") on " + LABELS[p.route] + (p.mail ? " (" + short(p.mail) + " card)" : ""),
+          _subject: ((window.SITE && window.SITE.name) || "Coachella Valley Spotlight") + ": " + p.business + (payNow ? " is paying online for " : " wants ") + (p.positions.length === 1 ? "Spot " + spotName(p.position) : p.size + " (Spots " + p.positions.map(spotName).join(", ") + ")") + " (" + p.category + ") on " + LABELS[p.route] + (p.mail ? " (" + short(p.mail) + " card)" : ""),
           name: p.name, business: p.business, email: p.email, phone: p.phone, notes: p.notes, referred_by: (window.CVS_REF && window.CVS_REF()) || "", route: LABELS[p.route], mailing: p.mail || "", spot: p.positions.map(spotName).join(", "), size: p.size, price: p.price + " per mailing", category: p.category,
-          source: "coachellavalleyspotlight.com / advertise spot picker" }) }).catch(function () {});
+          source: ((window.SITE && window.SITE.domain) || "coachellavalleyspotlight.com") + " / reserve spot picker" }) }).catch(function () {});
         if (window.CVS_GA) window.CVS_GA(payNow ? "spot_pay_now" : "spot_hold", { route: p.route, mail: p.mail || "", spots: p.positions.length, category: p.category, ref: (window.CVS_REF && window.CVS_REF()) || "" });
         if (payNow) {
           var ref = pending.route + "__" + (pending.mail ? pending.mail + "__" : "") + pending.positions.join("-"), go = pending.link + (pending.link.indexOf("?") > -1 ? "&" : "?") + "client_reference_id=" + encodeURIComponent(ref);
