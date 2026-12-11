@@ -29,12 +29,12 @@
   };
   // Stripe Payment Links per 9x12 size. "" = hold-and-invoice only. Each link redirects to /reserve?paid=1.
   // 2026-11-21: the old $500/$300/$150/$100 links no longer match a price, so they're off until Todd makes Full $350 and Half $175 links.
-  var PAY_9x12 = { full: "", half: "" };   // Pass Area: hold-and-invoice until the Pass Area Stripe links exist (2026-12-11)
+  var PAY_9x12 = { full: "https://pay.coachellavalleyspotlight.com/b/4gM00j7I4bRA76Eg6S9MY0Z", half: "https://pay.coachellavalleyspotlight.com/b/7sYbJ1faw9Js8aIbQC9MY10" };   // Pass Area links $350, $175 (2026-12-11)
   // Season Pass (Todd, 2026-11-21): 3 mailings in a row, $50 off each spot on each mailing.
   // Full $300 x 3 = $900, Half $125 x 3 = $375; a joined ad gets $50 off per spot per mailing.
   var PASS_OFF = 50;
   // Season Pass Payment Links per size. "" = hold-and-invoice until Todd makes the $900 and $375 links.
-  var PASS_9x12 = { full: "", half: "" };   // Pass Area: hold-and-invoice until the Pass Area Stripe links exist (2026-12-11)
+  var PASS_9x12 = { full: "https://pay.coachellavalleyspotlight.com/b/28E00j6E0bRAaiQg6S9MY11", half: "https://pay.coachellavalleyspotlight.com/b/6oUfZh8M83l4bmU4oa9MY12" };   // Pass Area Founding Pass $900, $375 (2026-12-11)
   // Two-route deal (Todd, 2026-11-21): the same ad on 2 different routes on the same mailing date (about 10,000 homes).
   // $50 off each Full spot and $25 off each Half spot on each route: Full $600 for both ($100 off), Half $300 for both ($50 off).
   // Not combined with the Season Pass. Payment Links below (2026-11-22).
