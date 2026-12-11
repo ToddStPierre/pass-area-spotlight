@@ -115,7 +115,7 @@
 <div class="picker-side"><span class="picker-side-label">Back of card</span><div class="picker-grid" id="picker-back"></div></div>
 <div class="picker-form" id="picker-form-shell" hidden>
 <h3 id="picker-form-title">Hold a spot</h3>
-<p class="picker-form-sub">Pay now to lock it in right away, or hold it and we&rsquo;ll email you an invoice.</p>
+<p class="picker-form-sub">Hold it free and we&rsquo;ll email you an invoice after you approve your ad.</p>
 <form class="form" id="picker-form">
 <label class="full">Business category<select id="pf-category" name="category" required><option value="" disabled selected>Select your category&hellip;</option></select></label>
 <label>Your name<input name="name" required autocomplete="name"></label>
@@ -185,7 +185,7 @@
     var v = pickView();
     views.forEach(function (el) { el.hidden = el.getAttribute("data-view") !== v; });
     var intro = document.getElementById("rv-intro");
-    if (intro) intro.textContent = { quick: "Three quick steps and you\u2019re on the card. No payment needed to hold. We design your ad for you.", picker: "Pick your size, tap an open spot, then pay online to lock it in, or hold it and we\u2019ll invoice you. No payment needed to hold.", note: "Have a question, or want a route we don\u2019t mail yet? Tell us and we\u2019ll call you." }[v];
+    if (intro) intro.textContent = { quick: "Three quick steps and you\u2019re on the card. No payment needed to hold. We design your ad for you.", picker: "Pick your size, tap an open spot and hold it. No payment needed to hold; we\u2019ll invoice you after you approve your ad.", note: "Have a question, or want a route we don\u2019t mail yet? Tell us and we\u2019ll call you." }[v];
     if (!first) { var top = document.querySelector(".reserve-page .final"); if (top) top.scrollIntoView({ block: "start" }); }
   }
   window.addEventListener("hashchange", function () { show(false); });
