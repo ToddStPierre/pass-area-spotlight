@@ -20,7 +20,7 @@
     theme: "assets/theme-pass.css",                 // the Pass look: "Orchard" (blossom, cherry, Fraunces + Figtree), chosen 2026-12-10
     themeFonts: "https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..700;1,400..700&display=swap",
     geoBox: { s: 33.85, n: 34.1, w: -117.15, e: -116.75 },     // map pins outside this box are thrown out
-    dataFiles: ["events", "deals", "news", "directory"],         // data files the generated pages load
+    dataFiles: ["events", "feed-events", "deals", "news", "directory"],         // data files the generated pages load
     domain: "passareaspotlight.com",
     url: "https://passareaspotlight.com",
     footerNote: "Made for the Pass.",           // last words of the footer line
