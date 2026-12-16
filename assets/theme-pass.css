@@ -263,3 +263,11 @@ body:not(.home) .card { border: 1px solid var(--line); }
 :is(.filters, .quote-form, .form, .pr-step) :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { border: 1px solid var(--line); border-radius: 14px; min-height: 48px; background-color: #fff; }
 .filters :is(input:not([type=checkbox]):not([type=radio]), select) { border-radius: 999px; padding-left: 20px; padding-right: 20px; }
 :is(.filters, .quote-form, .form, .pr-step) :is(input, select, textarea):focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(168, 19, 44, .14); }
+
+/* Day-trip band on the Pass home: Pass colors and heading size. */
+.x-area h2 { font-size: clamp(36px, 4.5vw, 56px); line-height: 1.02; margin: 0 0 16px; }
+.x-area-eyebrow { color: var(--sun); }
+.x-area-links a { border-color: var(--line); color: var(--ink); }
+.x-area-links a:hover { border-color: var(--sun); color: var(--sun); }
+.x-area-photo img { border-radius: var(--radius); }
+.x-area-photo figcaption { color: var(--ink-2); }
